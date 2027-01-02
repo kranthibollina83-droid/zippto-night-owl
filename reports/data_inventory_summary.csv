@@ -1,0 +1,7 @@
+file_name,number_of_rows,number_of_columns,column_names,data_types,missing_values,exact_duplicate_rows
+cost_rider_by_hour.csv,24,2,"hour, rider_cost_per_order","int64, float64",0,0
+customers.csv,42000,3,"customer_id, city, signup_date","str, str, str",0,0
+experiment_assignment.csv,42000,3,"customer_id, experiment_group, assigned_at","str, str, str",0,0
+orders.csv,335647,16,"order_id, customer_id, store_id, rider_id, city, created_at, source_system, status, gmv, discount, delivery_fee, promo_code, promised_minutes, delivered_minutes, is_test, created_at_ist","str, str, str, str, str, str, str, str, float64, float64, float64, str, int64, float64, bool, datetime64[ns]",295741,0
+riders.csv,240,2,"rider_id, city","str, str",0,0
+stores.csv,28,3,"store_id, city, night_enabled","str, str, bool",0,0

@@ -1,0 +1,315 @@
+ZIPPTO NIGHT OWL - DATA INVENTORY
+============================================================
+
+============================================================
+FILE NAME: cost_rider_by_hour.csv
+============================================================
+Original rows: 24
+Original columns: 2
+
+ORIGINAL MISSING VALUES
+hour                    0
+rider_cost_per_order    0
+dtype: int64
+
+ORIGINAL EXACT DUPLICATES
+0
+
+PROCESSED DATASET
+Saved to: E:\zippto-night-owl\data\processed\cost_rider_by_hour.csv
+Processed rows: 24
+Processed columns: 2
+
+============================================================
+FILE NAME: cost_sheet.json
+============================================================
+
+JSON CONTENT:
+{
+    "gross_margin_on_goods": 0.22,
+    "packaging_cost_per_order": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+}
+
+============================================================
+FILE NAME: customers.csv
+============================================================
+Original rows: 42000
+Original columns: 3
+
+ORIGINAL MISSING VALUES
+customer_id    0
+city           0
+signup_date    0
+dtype: int64
+
+ORIGINAL EXACT DUPLICATES
+0
+
+CITY STANDARDIZATION
+city
+Bengaluru    14374
+Mumbai       12641
+Gurugram      7527
+Hyderabad     7458
+Unique cities: 4
+Missing city values: 0
+
+PROCESSED DATASET
+Saved to: E:\zippto-night-owl\data\processed\customers.csv
+Processed rows: 42000
+Processed columns: 3
+
+============================================================
+FILE NAME: experiment_assignment.csv
+============================================================
+Original rows: 42000
+Original columns: 3
+
+ORIGINAL MISSING VALUES
+customer_id         0
+experiment_group    0
+assigned_at         0
+dtype: int64
+
+ORIGINAL EXACT DUPLICATES
+0
+
+PROCESSED DATASET
+Saved to: E:\zippto-night-owl\data\processed\experiment_assignment.csv
+Processed rows: 42000
+Processed columns: 3
+
+============================================================
+FILE NAME: orders.csv
+============================================================
+Original rows: 340249
+Original columns: 15
+
+ORIGINAL MISSING VALUES
+order_id                  0
+customer_id               0
+store_id                  0
+rider_id                  0
+city                      0
+created_at                0
+source_system             0
+status                    0
+gmv                       0
+discount                  0
+delivery_fee              0
+promo_code           280899
+promised_minutes          0
+delivered_minutes     18921
+is_test                   0
+dtype: int64
+
+ORIGINAL EXACT DUPLICATES
+1133
+
+RAW UTC TIMESTAMP INVESTIGATION
+Raw rows explicitly stamped in UTC: 102224
+
+PROMO CODE INVESTIGATION
+Missing promo code rows: 280899
+Missing promo with zero discount: 280899
+Missing promo with positive discount: 0
+Available promo code rows: 59350
+Available promo with zero discount: 0
+Available promo with positive discount: 59350
+
+DELIVERY MINUTES INVESTIGATION
+
+Missing delivery minutes by status:
+status
+REFUNDED     10128
+CANCELLED     8793
+
+Total rows by status:
+status
+DELIVERED    321328
+REFUNDED      10128
+CANCELLED      8793
+
+FIRST DUPLICATE INVESTIGATION
+Exact duplicate rows: 1133
+Order IDs appearing more than once: 3702
+
+FIRST DUPLICATE CLEANING
+Rows before cleaning: 340249
+Rows after cleaning: 339116
+Rows removed: 1133
+
+CITY STANDARDIZATION IN ORDERS
+city
+Bengaluru    114624
+Mumbai       103739
+Gurugram      60754
+Hyderabad     59999
+Unique cities: 4
+Missing city values: 0
+
+DUPLICATES AFTER CITY STANDARDIZATION
+Additional exact duplicates: 1022
+Rows before second cleaning: 339116
+Rows after second cleaning: 338094
+Additional rows removed: 1022
+
+TIMESTAMP CONVERSION TO IST
+order_id source_system           created_at      created_at_ist
+O0070731    legacy_pos 2026-08-24T13:17:47Z 2026-08-24 18:47:47
+O0281663           app  2026-11-10 18:02:19 2026-11-10 18:02:19
+O0129039           app  2026-09-22 07:25:16 2026-09-22 07:25:16
+O0012332           app  2026-08-04 12:01:43 2026-08-04 12:01:43
+O0007271           app  2026-08-09 14:55:58 2026-08-09 14:55:58
+O0130466           app  2026-09-22 22:56:50 2026-09-22 22:56:50
+O0023270           app  2026-08-16 10:54:20 2026-08-16 10:54:20
+O0097905           app  2026-09-11 17:21:18 2026-09-11 17:21:18
+O0212671           app  2026-10-16 00:02:27 2026-10-16 00:02:27
+O0147998           app  2026-09-29 10:51:53 2026-09-29 10:51:53
+
+CROSS-SYSTEM DUPLICATE VERIFICATION
+Repeated order ID groups: 1547
+Groups with matching business details: 1547
+Groups with conflicting business details: 0
+Groups with one app and one legacy POS: 1547
+Groups with unexpected source combinations: 0
+
+CROSS-SYSTEM DUPLICATE CLEANING
+Rows before cleaning: 338094
+Verified legacy POS rows removed: 1547
+Rows after cleaning: 336547
+Remaining repeated order IDs: 0
+
+TEST ORDER INVESTIGATION
+Test order rows: 900
+Unique test order IDs: 900
+
+Test order status distribution:
+status
+DELIVERED    870
+CANCELLED     30
+
+TEST ORDER CLEANING
+Rows before cleaning: 336547
+Test orders removed: 900
+Rows after cleaning: 335647
+Remaining test orders: 0
+
+FINAL ORDERS CLEANING SUMMARY
+Original rows: 340249
+Duplicate rows removed: 3702
+Test rows removed: 900
+Final cleaned rows: 335647
+
+PROCESSED DATASET
+Saved to: E:\zippto-night-owl\data\processed\orders.csv
+Processed rows: 335647
+Processed columns: 16
+
+============================================================
+FILE NAME: questions.md
+============================================================
+
+FILE CONTENT:
+# Zippto Night Owl: the 12 business questions
+
+Definitions used in every question:
+- **Night** = orders placed between 00:00 and 04:00 **IST**. Everything else is **day**.
+- **Since launch** = orders placed on or after **28 September 2026, 00:00 IST** (night delivery launched in week 9).
+- Answer on **cleaned** data: delivered orders only, duplicates, test orders and city spellings fixed, timestamps in IST. Refunds are separate negative rows linked by `order_id`.
+- Costs come from `cost_sheet.json` and `cost_rider_by_hour.csv`.
+
+Put each answer, with the query that produced it, in your answer table.
+
+1. How many **delivered orders** are there after cleaning (all 16 weeks)?
+2. What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities.
+3. What **share of orders** since launch are night orders (%)?
+4. What is the **average order value** (GMV) of night orders and of day orders since launch?
+5. What is the **on-time %** (delivered within the promised minutes) for night and for day orders since launch?
+6. What is the **contribution margin per order** for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?
+7. Which **city** has the most negative contribution margin per night order?
+8. What is the **night repeat rate**: of customers with at least one night order since launch, what % placed 2 or more?
+9. What is the **refund rate** (refunded GMV as % of GMV) for night and for day orders since launch?
+10. How many **duplicate order rows** did you remove?
+11. How many **raw rows** have timestamps stamped in UTC?
+12. Experiment: how many **night orders per assigned user** did the free-delivery group and the control group place since launch, and what is the % lift?
+
+
+============================================================
+FILE NAME: README.md
+============================================================
+
+FILE CONTENT:
+# Zippto Night Owl dataset (v1.1)
+
+India AI Open, Round 2, Data Analyst (Build).
+
+- `orders.csv`: about 340,000 raw order rows over 16 weeks (from 3 August 2026), with promo codes, delivery fees, promised and delivered minutes, refunds (negative rows, status REFUNDED) and real-world mess: duplicates, city spellings, UTC and IST timestamps mixed (`source_system`), test orders.
+- `customers.csv`, `stores.csv`, `riders.csv`: dimensions.
+- `experiment_assignment.csv`: each customer's group (`free_delivery` or `control`) for the night free-delivery experiment.
+- `cost_sheet.json`, `cost_rider_by_hour.csv`: margin, packaging, night store and rider costs.
+- `questions.md`: the 12 business questions and the definitions to use.
+
+v1.1 adds `questions.md` and this README. The data files are unchanged from v1.
+
+
+============================================================
+FILE NAME: riders.csv
+============================================================
+Original rows: 240
+Original columns: 2
+
+ORIGINAL MISSING VALUES
+rider_id    0
+city        0
+dtype: int64
+
+ORIGINAL EXACT DUPLICATES
+0
+
+CITY STANDARDIZATION
+city
+Bengaluru    60
+Mumbai       60
+Gurugram     60
+Hyderabad    60
+Unique cities: 4
+Missing city values: 0
+
+PROCESSED DATASET
+Saved to: E:\zippto-night-owl\data\processed\riders.csv
+Processed rows: 240
+Processed columns: 2
+
+============================================================
+FILE NAME: stores.csv
+============================================================
+Original rows: 28
+Original columns: 3
+
+ORIGINAL MISSING VALUES
+store_id         0
+city             0
+night_enabled    0
+dtype: int64
+
+ORIGINAL EXACT DUPLICATES
+0
+
+CITY STANDARDIZATION
+city
+Bengaluru    7
+Mumbai       7
+Gurugram     7
+Hyderabad    7
+Unique cities: 4
+Missing city values: 0
+
+PROCESSED DATASET
+Saved to: E:\zippto-night-owl\data\processed\stores.csv
+Processed rows: 28
+Processed columns: 3
+
+INVENTORY AND CLEANING COMPLETED!
